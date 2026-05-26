@@ -19,6 +19,8 @@ public class App extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         
+        stage.setResizable(false);
+        
         App.stage = stage;
         
         scene = new Scene(loadFXML("login-view"), 492, 555);
