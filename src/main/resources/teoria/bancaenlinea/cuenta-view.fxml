@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="410.0" styleClass="account-window" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="teoria.bancaenlinea.CuentaController">
+    <children>
+
+        <!-- HEADER -->
+        <AnchorPane prefHeight="100.0" prefWidth="410.0" styleClass="account-header" stylesheets="@styles.css">
+            <children>
+                <Label layoutX="27.0" layoutY="27.0" styleClass="account-title" stylesheets="@styles.css" text="Información de Cuenta" />
+                <Label layoutX="27.0" layoutY="58.0" styleClass="account-subtitle" stylesheets="@styles.css" text="Datos personales" />
+                <Button layoutX="363.0" layoutY="8.0" mnemonicParsing="false" onAction="#onCerrarClick" prefHeight="35.0" prefWidth="30.0" styleClass="close-icon-button" stylesheets="@styles.css">
+                    <graphic>
+                        <ImageView fitHeight="18.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
+                            <image><Image url="@x.png" /></image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+            </children>
+        </AnchorPane>
+
+        <!-- AVATAR (círculo con iniciales) -->
+        <ImageView fx:id="imgFoto" fitHeight="85.0" fitWidth="85.0" layoutX="165.0" layoutY="120.0" pickOnBounds="true" preserveRatio="true" />
+
+        <!-- ─── FILA 1: Nombre de Usuario ─── -->
+        <ImageView fitHeight="22.0" fitWidth="22.0" layoutX="27.0" layoutY="236.0" pickOnBounds="true" preserveRatio="true">
+            <image><Image url="@usuario2.png" /></image>
+        </ImageView>
+        <Label layoutX="54.0" layoutY="236.0" styleClass="data-label-title" stylesheets="@styles.css" text="Nombre de Usuario" />
+        <Label fx:id="lblNombre" layoutX="27.0" layoutY="260.0" prefHeight="19.0" prefWidth="356.0" styleClass="data-label-value" stylesheets="@styles.css" />
+
+        <!-- ─── FILA 2: Número de Cuenta ─── -->
+        <ImageView fitHeight="20.0" fitWidth="20.0" layoutX="27.0" layoutY="301.0" pickOnBounds="true" preserveRatio="true">
+            <image><Image url="@tarjeta.png" /></image>
+        </ImageView>
+        <Label layoutX="54.0" layoutY="301.0" styleClass="data-label-title" stylesheets="@styles.css" text="Número de Cuenta" />
+        <Label fx:id="lblNumeroCuenta" layoutX="27.0" layoutY="325.0" prefHeight="19.0" prefWidth="356.0" styleClass="data-label-value" stylesheets="@styles.css" />
+
+        <!-- ─── FILA 3: Teléfono ─── -->
+        <ImageView fitHeight="20.0" fitWidth="20.0" layoutX="27.0" layoutY="366.0" pickOnBounds="true" preserveRatio="true">
+            <image><Image url="@telefono.png" /></image>
+        </ImageView>
+        <Label layoutX="54.0" layoutY="366.0" styleClass="data-label-title" stylesheets="@styles.css" text="Teléfono" />
+        <Label fx:id="lblTelefono" layoutX="27.0" layoutY="390.0" prefHeight="19.0" prefWidth="356.0" styleClass="data-label-value" stylesheets="@styles.css" />
+
+        <!-- ─── FILA 4: Correo Electrónico ─── -->
+        <ImageView fitHeight="20.0" fitWidth="20.0" layoutX="27.0" layoutY="431.0" pickOnBounds="true" preserveRatio="true">
+            <image><Image url="@correo.png" /></image>
+        </ImageView>
+        <Label layoutX="54.0" layoutY="431.0" styleClass="data-label-title" stylesheets="@styles.css" text="Correo Electrónico" />
+        <Label fx:id="lblCorreo" layoutX="27.0" layoutY="455.0" prefHeight="19.0" prefWidth="356.0" styleClass="data-label-value" stylesheets="@styles.css" />
+
+        <!-- BOTÓN CERRAR -->
+        <Button layoutX="27.0" layoutY="530.0" mnemonicParsing="false" onAction="#onCerrarClick" prefHeight="45.0" prefWidth="356.0" styleClass="confirm-button" stylesheets="@styles.css" text="Cerrar" />
+
+    </children>
+</AnchorPane>

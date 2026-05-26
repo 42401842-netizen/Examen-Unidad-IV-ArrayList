@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!--
+    Principal.fxml
+    Ventana principal de la aplicación Banca en Línea.
+    Muestra el saldo disponible y permite depositar/retirar.
+    Controlador: bancaenlinea.controlador.PrincipalController
+-->
+<BorderPane
+    xmlns="http://javafx.com/javafx/17"
+    xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="bancaenlinea.controlador.PrincipalController"
+    stylesheets="@../resources/estilos.css"
+    styleClass="fondo-principal"
+    prefWidth="900"
+    prefHeight="600">
+
+    <!-- ══ BARRA SUPERIOR (NAVBAR) ══════════════════════════════════════════ -->
+    <top>
+        <HBox styleClass="navbar" alignment="CENTER_LEFT" spacing="10">
+            <padding><Insets top="14" bottom="14" left="24" right="24"/></padding>
+
+            <!-- Logo y bienvenida -->
+            <VBox spacing="2">
+                <Label text="&#xe55f;  Banca en Línea" styleClass="navbar-titulo"/>
+                <Label fx:id="lblBienvenida" text="Bienvenido" styleClass="navbar-subtitulo"/>
+            </VBox>
+
+            <!-- Espacio flexible -->
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <!-- Botones superiores -->
+            <Button text="&#xe7fd;  Mi Cuenta"
+                    styleClass="boton-navbar"
+                    onAction="#abrirMiCuenta"/>
+            <Button text="&#xe9ba;  Salir"
+                    styleClass="boton-navbar-peligro"
+                    onAction="#cerrarSesion"/>
+        </HBox>
+    </top>
+
+    <!-- ══ CONTENIDO CENTRAL ════════════════════════════════════════════════ -->
+    <center>
+        <VBox spacing="20" alignment="TOP_CENTER">
+            <padding><Insets top="40" bottom="40" left="60" right="60"/></padding>
+
+            <!-- ── Tarjeta de saldo ────────────────────────────────────────── -->
+            <VBox styleClass="tarjeta-saldo" spacing="10">
+                <padding><Insets top="28" bottom="28" left="32" right="32"/></padding>
+
+                <Label text="&#xe149;  Saldo Disponible" styleClass="etiqueta-saldo"/>
+                <Label fx:id="lblSaldo" text="$0.00" styleClass="monto-saldo"/>
+
+                <!-- Botones Depositar / Retirar -->
+                <HBox spacing="12">
+                    <Button text="&#xe147;  Depositar"
+                            styleClass="boton-depositar"
+                            HBox.hgrow="ALWAYS"
+                            maxWidth="Infinity"
+                            onAction="#mostrarDeposito"/>
+                    <Button text="&#xe149;  Retirar"
+                            styleClass="boton-retirar"
+                            HBox.hgrow="ALWAYS"
+                            maxWidth="Infinity"
+                            onAction="#mostrarRetiro"/>
+                </HBox>
+            </VBox>
+
+            <!-- ── Panel de transacción (oculto por defecto) ──────────────── -->
+            <VBox fx:id="panelTransaccion"
+                  styleClass="tarjeta-transaccion"
+                  spacing="12">
+                <padding><Insets top="24" bottom="24" left="32" right="32"/></padding>
+
+                <Label fx:id="lblTituloPanel"
+                       text="Depositar Efectivo"
+                       styleClass="titulo-panel"/>
+
+                <VBox spacing="4">
+                    <Label text="Cantidad" styleClass="etiqueta-campo"/>
+                    <HBox alignment="CENTER_LEFT" spacing="4">
+                        <Label text="$" styleClass="prefijo-campo"/>
+                        <TextField
+                            fx:id="txtCantidad"
+                            promptText="0.00"
+                            styleClass="campo-texto"
+                            HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                    <Label fx:id="lblMaximo"
+                           text="Máximo: $100,000"
+                           styleClass="texto-ayuda"/>
+                </VBox>
+
+                <!-- Mensaje de error de transacción -->
+                <Label fx:id="lblErrorTransaccion"
+                       text=""
+                       styleClass="mensaje-error"
+                       wrapText="true"/>
+
+                <!-- Botones Confirmar / Cancelar -->
+                <HBox spacing="12">
+                    <Button text="Confirmar"
+                            styleClass="boton-primario"
+                            HBox.hgrow="ALWAYS"
+                            maxWidth="Infinity"
+                            onAction="#confirmarOperacion"/>
+                    <Button text="Cancelar"
+                            styleClass="boton-secundario"
+                            HBox.hgrow="ALWAYS"
+                            maxWidth="Infinity"
+                            onAction="#cancelarOperacion"/>
+                </HBox>
+            </VBox>
+
+        </VBox>
+    </center>
+
+</BorderPane>

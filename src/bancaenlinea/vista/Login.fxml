@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+
+<!--
+    Login.fxml
+    Ventana de inicio de sesión de la aplicación Banca en Línea.
+    Controlador: bancaenlinea.controlador.LoginController
+-->
+<StackPane
+    xmlns="http://javafx.com/javafx/17"
+    xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="bancaenlinea.controlador.LoginController"
+    stylesheets="@../resources/estilos.css"
+    styleClass="fondo-login"
+    prefWidth="480"
+    prefHeight="580">
+
+    <!-- Tarjeta central del formulario -->
+    <VBox styleClass="tarjeta-login" spacing="0" maxWidth="400" maxHeight="500">
+
+        <!-- Encabezado azul -->
+        <VBox styleClass="cabecera-login" spacing="6" alignment="CENTER">
+            <padding><Insets top="30" bottom="25" left="20" right="20"/></padding>
+            <Label text="&#xe56e;" styleClass="icono-banco"/>
+            <Label text="Banca en Línea" styleClass="titulo-login"/>
+            <Label text="Accede a tu cuenta" styleClass="subtitulo-login"/>
+        </VBox>
+
+        <!-- Cuerpo del formulario -->
+        <VBox spacing="16" style="-fx-background-color: white; -fx-background-radius: 0 0 12 12;">
+            <padding><Insets top="30" bottom="30" left="35" right="35"/></padding>
+
+            <!-- Campo Usuario -->
+            <VBox spacing="6">
+                <Label text="Usuario" styleClass="etiqueta-campo"/>
+                <TextField
+                    fx:id="txtUsuario"
+                    promptText="Ingresa tu usuario"
+                    styleClass="campo-texto"/>
+            </VBox>
+
+            <!-- Campo Contraseña -->
+            <VBox spacing="6">
+                <Label text="Contraseña" styleClass="etiqueta-campo"/>
+                <PasswordField
+                    fx:id="txtPassword"
+                    promptText="Ingresa tu contraseña"
+                    styleClass="campo-texto"/>
+            </VBox>
+
+            <!-- Mensaje de error -->
+            <Label
+                fx:id="lblError"
+                text=""
+                styleClass="mensaje-error"
+                wrapText="true"/>
+
+            <!-- Botón Iniciar Sesión -->
+            <Button
+                text="Iniciar Sesión"
+                styleClass="boton-primario"
+                maxWidth="Infinity"
+                onAction="#iniciarSesion"/>
+
+            <!-- Usuarios de prueba -->
+            <VBox spacing="4" alignment="CENTER" style="-fx-padding: 8 0 0 0;">
+                <Label text="Usuarios de prueba:" styleClass="texto-ayuda-titulo"/>
+                <Label text="admin / admin123" styleClass="texto-ayuda"/>
+                <Label text="juan / juan123" styleClass="texto-ayuda"/>
+                <Label text="maria / maria123" styleClass="texto-ayuda"/>
+            </VBox>
+
+        </VBox>
+    </VBox>
+</StackPane>

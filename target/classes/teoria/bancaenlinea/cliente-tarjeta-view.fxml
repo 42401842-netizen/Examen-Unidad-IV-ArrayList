@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="TOP_CENTER" prefHeight="360.0" prefWidth="240.0" spacing="10.0" styleClass="card-root" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="teoria.bancaenlinea.ClienteTarjetaController">
+
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+
+    <children>
+
+        <!-- FOTO -->
+        <ImageView fx:id="imgFoto" fitHeight="80.0" fitWidth="80.0" pickOnBounds="true" preserveRatio="false" />
+
+        <!-- NOMBRE CON MÁS ALTURA -->
+        <VBox alignment="CENTER" maxHeight="55.0" minHeight="39.0" prefHeight="39.0" prefWidth="198.0">
+
+            <children>
+                <Label fx:id="lblNombre" alignment="CENTER" maxWidth="200.0" prefHeight="38.0" prefWidth="198.0" styleClass="card-name" textAlignment="CENTER" textOverrun="CLIP" wrapText="true" />
+            </children>
+
+        </VBox>
+
+        <!-- USUARIO -->
+        <Label fx:id="lblUsuario" styleClass="card-badge">
+
+            <graphic>
+                <ImageView fitHeight="14.0" fitWidth="14.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@usuario2.png" />
+                    </image>
+                </ImageView>
+            </graphic>
+
+        </Label>
+
+        <!-- INFORMACIÓN -->
+        <VBox alignment="CENTER_LEFT" prefWidth="200.0" spacing="12.0">
+
+            <children>
+
+                <!-- TELÉFONO -->
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <ImageView fitHeight="18.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@telefono2.png" />
+                            </image>
+                        </ImageView>
+
+                        <Label fx:id="lblTelefono" styleClass="card-info" />
+                    </children>
+                </HBox>
+
+                <!-- EMAIL -->
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <ImageView fitHeight="18.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@correo2.png" />
+                            </image>
+                        </ImageView>
+
+                        <Label fx:id="lblEmail" styleClass="card-info" />
+                    </children>
+                </HBox>
+
+                <!-- CUENTA -->
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <ImageView fitHeight="18.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@banco2.png" />
+                            </image>
+                        </ImageView>
+
+                        <Label fx:id="lblCuenta" styleClass="card-info" />
+                    </children>
+                </HBox>
+
+            </children>
+
+        </VBox>
+
+        <!-- EMPUJA BOTONES HACIA ABAJO -->
+        <Region VBox.vgrow="ALWAYS" />
+
+        <!-- BOTONES -->
+        <HBox alignment="CENTER_RIGHT" prefWidth="200.0" spacing="12.0">
+
+            <children>
+
+                <Region HBox.hgrow="ALWAYS" />
+
+                <Button fx:id="btnEditar" mnemonicParsing="false" onAction="#onEditarClick" styleClass="btn-icon-edit">
+
+                    <graphic>
+                        <ImageView fitHeight="18.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@lapiz.png" />
+                            </image>
+                        </ImageView>
+                    </graphic>
+
+                </Button>
+
+                <Button fx:id="btnEliminar" mnemonicParsing="false" onAction="#onEliminarClick" styleClass="btn-icon-delete">
+
+                    <graphic>
+                        <ImageView fitHeight="18.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@basura.png" />
+                            </image>
+                        </ImageView>
+                    </graphic>
+
+                </Button>
+
+            </children>
+
+        </HBox>
+
+    </children>
+
+</VBox>

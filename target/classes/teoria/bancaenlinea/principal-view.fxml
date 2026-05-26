@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="858.0" prefWidth="1736.0" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="teoria.bancaenlinea.PrincipalController">
+    <children>
+        <!-- ═══════════════ HEADER ═══════════════ -->
+        <AnchorPane styleClass="header" stylesheets="@styles.css" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <children>
+                <HBox alignment="CENTER_LEFT" layoutX="1299.0" layoutY="21.0" spacing="15.0" AnchorPane.rightAnchor="46.6" AnchorPane.topAnchor="21.0">
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Button fx:id="btnMiCuenta" mnemonicParsing="false" onAction="#onMiCuentaClick" prefHeight="20.0" prefWidth="180.0" styleClass="header-button" stylesheets="@styles.css" text="Mi Cuenta" textFill="WHITE">
+                        <font>
+                            <Font size="18.0" />
+                        </font>
+                        <graphic>
+                            <ImageView fitHeight="25.0" fitWidth="25.0" pickOnBounds="true" preserveRatio="true">
+                                <image>
+                                    <Image url="@usuario.png" />
+                                </image>
+                            </ImageView>
+                        </graphic>
+                    </Button>
+                    <Button fx:id="btnSalir" mnemonicParsing="false" onAction="#onSalirClick" prefHeight="18.0" prefWidth="180.0" styleClass="header-button" stylesheets="@styles.css" text="Salir" textFill="WHITE">
+                        <font>
+                            <Font size="18.0" />
+                        </font>
+                        <graphic>
+                            <ImageView fitHeight="25.0" fitWidth="25.0" pickOnBounds="true" preserveRatio="true">
+                                <image>
+                                    <Image url="@salida.png" />
+                                </image>
+                            </ImageView>
+                        </graphic>
+                    </Button>
+                </HBox>
+
+                <ImageView fitHeight="40.0" fitWidth="38.0" layoutX="53.0" layoutY="39.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@cartera.png" />
+                    </image>
+                </ImageView>
+                <Label layoutX="106.0" layoutY="27.0" styleClass="title-label" stylesheets="@styles.css" text="Banca en línea" textFill="WHITE">
+                    <font>
+                        <Font name="System Bold" size="18.0" />
+                    </font>
+                </Label>
+                <Label fx:id="lblBienvenida" contentDisplay="CENTER" layoutX="106.0" layoutY="58.0" prefHeight="18.0" prefWidth="318.0" styleClass="welcome-label" stylesheets="@styles.css" textFill="WHITE" />
+            </children>
+        </AnchorPane>
+
+        <!-- ═══════════════ TARJETA SALDO ═══════════════ -->
+        <AnchorPane prefHeight="230.0" style="-fx-background-color: blue;" styleClass="balance-card" stylesheets="@styles.css" AnchorPane.leftAnchor="80.0" AnchorPane.rightAnchor="80.0" AnchorPane.topAnchor="145.0">
+            <children>
+                <Label layoutX="30.0" layoutY="18.0" styleClass="balance-title" stylesheets="@styles.css" text="\$ Saldo Disponible" textFill="WHITE">
+                    <font>
+                        <Font name="System Bold" size="18.0" />
+                    </font>
+                </Label>
+                <Label fx:id="lblSaldo" layoutX="30.0" layoutY="50.0" styleClass="balance-value" stylesheets="@styles.css" AnchorPane.leftAnchor="30.0" AnchorPane.rightAnchor="30.0" />
+
+                <HBox spacing="10.0" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0">
+                    <Button fx:id="btnDepositar" maxWidth="Infinity" mnemonicParsing="false" onAction="#onDepositarClick" prefHeight="45.0" styleClass="action-button-primary" stylesheets="@styles.css" text="Depositar" textFill="BLUE" HBox.hgrow="ALWAYS">
+                        <font>
+                            <Font name="System Bold" size="16.0" />
+                        </font>
+                        <graphic>
+                            <ImageView fitHeight="22.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true">
+                                <image>
+                                    <Image url="@abajo.png" />
+                                </image>
+                            </ImageView>
+                        </graphic>
+                    </Button>
+                    <Button fx:id="btnRetirar" maxWidth="Infinity" mnemonicParsing="false" onAction="#onRetirarClick" prefHeight="45.0" styleClass="action-button" stylesheets="@styles.css" text="Retirar" textFill="WHITE" HBox.hgrow="ALWAYS">
+                        <font>
+                            <Font name="System Bold" size="16.0" />
+                        </font>
+                        <graphic>
+                            <ImageView fitHeight="22.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true">
+                                <image>
+                                    <Image url="@arriba.png" />
+                                </image>
+                            </ImageView>
+                        </graphic>
+                    </Button>
+                </HBox>
+            </children>
+        </AnchorPane>
+        
+        <!-- PANEL TRANSACCIÓN -->
+        
+        <AnchorPane fx:id="panelTransaccion" prefHeight="320.0" styleClass="transaction-panel" AnchorPane.leftAnchor="80.0" AnchorPane.rightAnchor="80.0" AnchorPane.topAnchor="400.0">
+            <children>
+                <Label fx:id="lblTituloOperacion" styleClass="transaction-title" text="Retirar Efectivo" AnchorPane.leftAnchor="30.0" AnchorPane.topAnchor="25.0" />
+
+                <Label styleClass="form-label" text="Cantidad" AnchorPane.leftAnchor="30.0" AnchorPane.topAnchor="78.0" />
+
+                <TextField fx:id="txtCantidad" prefHeight="46.0" promptText="\$ 0.00" styleClass="amount-field" AnchorPane.leftAnchor="30.0" AnchorPane.rightAnchor="30.0" AnchorPane.topAnchor="100.0" />
+
+                <Label fx:id="lblMaximo" styleClass="max-label" text="Máximo: $5,500.00" AnchorPane.leftAnchor="30.0" AnchorPane.topAnchor="152.0" />
+
+                <Label fx:id="lblMensaje" prefHeight="36.0" styleClass="error-label" text="Mensaje de error de prueba" visible="false" AnchorPane.leftAnchor="30.0" AnchorPane.rightAnchor="30.0" AnchorPane.topAnchor="185.0" />
+
+                <HBox spacing="15.0" AnchorPane.leftAnchor="30.0" AnchorPane.rightAnchor="30.0" AnchorPane.topAnchor="240.0">
+                    <children>
+                        <Button fx:id="btnConfirmar" maxWidth="Infinity" mnemonicParsing="false" onAction="#onConfirmarClick" prefHeight="45.0" styleClass="confirm-button" text="Confirmar" HBox.hgrow="ALWAYS">
+                            <font>
+                                <Font name="System Bold" size="16.0" />
+                            </font>
+                        </Button>
+
+                        <Button fx:id="btnCancelar" maxWidth="Infinity" mnemonicParsing="false" onAction="#onCancelarClick" prefHeight="45.0" styleClass="cancel-button" text="Cancelar" HBox.hgrow="ALWAYS">
+                            <font>
+                                <Font name="System Bold" size="16.0" />
+                            </font>
+                        </Button>
+                    </children>
+                </HBox>
+            </children>
+        </AnchorPane>
+    </children>
+</AnchorPane>

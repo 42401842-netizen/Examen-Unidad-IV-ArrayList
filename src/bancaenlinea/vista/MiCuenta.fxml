@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+
+<!--
+    MiCuenta.fxml
+    Ventana modal con la información personal y bancaria del cliente.
+    Controlador: bancaenlinea.controlador.CuentaController
+-->
+<VBox
+    xmlns="http://javafx.com/javafx/17"
+    xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="bancaenlinea.controlador.CuentaController"
+    stylesheets="@../resources/estilos.css"
+    prefWidth="420"
+    spacing="0">
+
+    <!-- ══ CABECERA AZUL ══════════════════════════════════════════════════ -->
+    <VBox styleClass="cabecera-cuenta" spacing="4">
+        <padding><Insets top="20" bottom="20" left="24" right="24"/></padding>
+
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <Label text="Información de Cuenta" styleClass="titulo-modal"/>
+            <Label text="&#10005;" styleClass="boton-cerrar-x"
+                   onMouseClicked="#cerrarVentana"/>
+        </HBox>
+        <Label text="Datos personales" styleClass="subtitulo-modal"/>
+    </VBox>
+
+    <!-- ══ CUERPO ═════════════════════════════════════════════════════════ -->
+    <VBox spacing="16" style="-fx-background-color: white;">
+        <padding><Insets top="24" bottom="0" left="24" right="24"/></padding>
+
+        <!-- Foto del cliente centrada -->
+        <StackPane alignment="CENTER">
+            <StackPane styleClass="contenedor-foto" prefWidth="90" prefHeight="90">
+                <ImageView fx:id="imgFoto"
+                           fitWidth="90" fitHeight="90"
+                           preserveRatio="true"
+                           styleClass="foto-cliente"/>
+            </StackPane>
+        </StackPane>
+
+    </VBox>
+
+    <!-- Datos de la cuenta -->
+    <VBox spacing="10" style="-fx-background-color: white;">
+        <padding><Insets top="12" bottom="0" left="24" right="24"/></padding>
+
+        <!-- Nombre de Usuario -->
+        <VBox styleClass="fila-dato" spacing="3">
+            <padding><Insets top="12" bottom="12" left="14" right="14"/></padding>
+            <Label text="&#xe7fd;  Nombre de Usuario" styleClass="etiqueta-dato"/>
+            <Label fx:id="lblNombre" text="—" styleClass="valor-dato"/>
+        </VBox>
+
+        <!-- Número de Cuenta -->
+        <VBox styleClass="fila-dato" spacing="3">
+            <padding><Insets top="12" bottom="12" left="14" right="14"/></padding>
+            <Label text="&#xe8f8;  Número de Cuenta" styleClass="etiqueta-dato"/>
+            <Label fx:id="lblNumeroCuenta" text="—" styleClass="valor-dato"/>
+        </VBox>
+
+        <!-- Teléfono -->
+        <VBox styleClass="fila-dato" spacing="3">
+            <padding><Insets top="12" bottom="12" left="14" right="14"/></padding>
+            <Label text="&#xe0cd;  Teléfono" styleClass="etiqueta-dato"/>
+            <Label fx:id="lblTelefono" text="—" styleClass="valor-dato"/>
+        </VBox>
+
+        <!-- Correo Electrónico -->
+        <VBox styleClass="fila-dato" spacing="3">
+            <padding><Insets top="12" bottom="12" left="14" right="14"/></padding>
+            <Label text="&#xe0be;  Correo Electrónico" styleClass="etiqueta-dato"/>
+            <Label fx:id="lblEmail" text="—" styleClass="valor-dato"/>
+        </VBox>
+
+    </VBox>
+
+    <!-- Botón Cerrar -->
+    <VBox style="-fx-background-color: white; -fx-background-radius: 0 0 12 12;">
+        <padding><Insets top="20" bottom="24" left="24" right="24"/></padding>
+        <Button text="Cerrar"
+                styleClass="boton-primario"
+                maxWidth="Infinity"
+                onAction="#cerrarVentana"/>
+    </VBox>
+
+</VBox>

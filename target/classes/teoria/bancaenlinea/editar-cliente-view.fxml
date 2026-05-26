@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+
+<VBox prefHeight="497.0" prefWidth="520.0" spacing="10.0" styleClass="modal-root" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="teoria.bancaenlinea.EditarClienteController">
+   
+    <padding>
+        <Insets bottom="15.0" left="45.0" right="45.0" top="15.0" />
+    </padding>
+   
+    <children>
+        <Label styleClass="modal-titulo" text="Editar Cliente" />
+      
+        <VBox alignment="CENTER" spacing="10">
+            <children>
+                <ImageView fx:id="imgFoto" fitHeight="100" fitWidth="100" pickOnBounds="true">
+                    <image>
+                        <Image url="@default.png" />
+                    </image>
+                    <clip>
+                        <Circle centerX="50" centerY="50" radius="50" />
+                    </clip>
+                </ImageView>
+                <HBox alignment="CENTER" spacing="15">
+                    <children>
+                        <Button fx:id="btnFoto" onAction="#onSeleccionarFotoClick" styleClass="btn-foto-borde" text="SELECCIONAR FOTO" />
+                        <Button fx:id="btnQuitar" onAction="#onQuitarFotoClick" styleClass="btn-texto-azul" text="QUITAR" />
+                    </children>
+                </HBox>
+            </children>
+            <VBox.margin>
+                <Insets bottom="10" top="0" />
+            </VBox.margin>
+        </VBox>
+
+        <StackPane alignment="TOP_LEFT">
+            <children>
+                <TextField fx:id="txtUsuario" prefHeight="34.0" prefWidth="452.0" styleClass="input-modal">
+                    <StackPane.margin>
+                        <Insets top="8.0" />
+                    </StackPane.margin>
+                </TextField>
+                <Label styleClass="label-flotante" text=" Nombre de Usuario * ">
+                    <StackPane.margin>
+                        <Insets left="12.0" top="0.0" />
+                    </StackPane.margin>
+                </Label>
+            </children>
+        </StackPane>
+
+        <StackPane alignment="TOP_LEFT">
+            <children>
+                <TextField fx:id="txtNombre" prefHeight="45" styleClass="input-modal">
+                    <StackPane.margin>
+                        <Insets top="8.0" />
+                    </StackPane.margin>
+                </TextField>
+                <Label styleClass="label-flotante" text=" Nombre Completo * ">
+                    <StackPane.margin>
+                        <Insets left="12.0" top="0.0" />
+                    </StackPane.margin>
+                </Label>
+            </children>
+        </StackPane>
+
+        <StackPane alignment="TOP_LEFT">
+            <children>
+                <TextField fx:id="txtTelefono" prefHeight="45" styleClass="input-modal">
+                    <StackPane.margin>
+                        <Insets top="8.0" />
+                    </StackPane.margin>
+                </TextField>
+                <Label styleClass="label-flotante" text=" Teléfono * ">
+                    <StackPane.margin>
+                        <Insets left="12.0" top="0.0" />
+                    </StackPane.margin>
+                </Label>
+            </children>
+        </StackPane>
+
+        <StackPane alignment="TOP_LEFT">
+            <children>
+                <TextField fx:id="txtEmail" prefHeight="45" styleClass="input-modal">
+                    <StackPane.margin>
+                        <Insets top="8.0" />
+                    </StackPane.margin>
+                </TextField>
+                <Label styleClass="label-flotante" text=" Email * ">
+                    <StackPane.margin>
+                        <Insets left="12.0" top="0.0" />
+                    </StackPane.margin>
+                </Label>
+            </children>
+        </StackPane>
+
+        <StackPane alignment="TOP_LEFT">
+            <children>
+                <TextField fx:id="txtCuenta" prefHeight="45" styleClass="input-modal">
+                    <StackPane.margin>
+                        <Insets top="8.0" />
+                    </StackPane.margin>
+                </TextField>
+                <Label styleClass="label-flotante" text=" Número de Cuenta * ">
+                    <StackPane.margin>
+                        <Insets left="12.0" top="0.0" />
+                    </StackPane.margin>
+                </Label>
+            </children>
+        </StackPane>
+
+        <HBox alignment="CENTER_RIGHT" prefHeight="38.0" prefWidth="226.0" spacing="20">
+            <children>
+                <Button fx:id="btnCancelar" onAction="#onCancelarClick" styleClass="btn-cancelar-plano" text="CANCELAR" />
+            <Button fx:id="btnActualizar" layoutX="320.0" layoutY="10.0" onAction="#onActualizarButtonClick" styleClass="btn-guardar-solido" text="ACTUALIZAR" />
+            </children>
+        </HBox>
+
+        <Label fx:id="lblMensaje" styleClass="error-label" visible="false" />
+    </children>
+</VBox>

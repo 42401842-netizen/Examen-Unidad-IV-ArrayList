@@ -1,0 +1,555 @@
+
+/* 
+    Created on : 16 may 2026, 9:28:21 p.m.
+    Author     : Leonardo
+*/
+
+.root {
+    -fx-background-color: #f3f4f6;
+    -fx-font-family: "Segoe UI";
+}
+
+/* =========================
+   ENCABEZADO
+   ========================= */
+.header {
+    -fx-background-color: linear-gradient(to right, #1d4ed8, #2563eb);
+    -fx-padding: 12;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 8, 0, 0, 2);
+}
+
+.title-label {
+    -fx-text-fill: white;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.welcome-label {
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-opacity: 0.95;
+}
+
+/* =========================
+   BOTONES DEL HEADER
+   ========================= */
+.header-button {
+    -fx-background-color: #1e40af;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-padding: 8 18 8 18;
+    -fx-cursor: hand;
+}
+
+.header-button:hover {
+    -fx-background-color: #1d4ed8;
+}
+
+/* =========================
+   TARJETA DE SALDO
+   ========================= */
+.balance-card {
+    -fx-background-color: linear-gradient(to bottom right, #1d4ed8, #2563eb);
+    -fx-background-radius: 18;
+    -fx-padding: 25;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.20), 16, 0, 0, 4);
+}
+
+.balance-title {
+    -fx-text-fill: white;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.balance-value {
+    -fx-text-fill: white;
+    -fx-font-size: 44px;
+    -fx-font-weight: 300;
+}
+
+/* =========================
+   BOTONES PRINCIPALES
+   ========================= */
+.action-button {
+    -fx-background-color: #1e40af;
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-padding: 10;
+    -fx-cursor: hand;
+}
+
+.action-button:hover {
+    -fx-background-color: #1d4ed8;
+}
+
+.action-button-primary {
+    -fx-background-color: white;
+    -fx-text-fill: #1d4ed8;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-padding: 10;
+    -fx-cursor: hand;
+}
+
+.action-button-primary:hover {
+    -fx-background-color: #dbeafe;
+    -fx-cursor: hand;
+}
+
+/* =========================
+   PANEL DE TRANSACCIÓN
+   ========================= */
+.transaction-panel {
+    -fx-background-color: white;
+    -fx-background-radius: 14;
+    -fx-padding: 20;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.10), 12, 0, 0, 3);
+}
+
+/* Título */
+.transaction-title {
+    -fx-text-fill: #1f2937;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+/* Etiquetas */
+.form-label {
+    -fx-text-fill: #374151;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+/* Campo de texto */
+.amount-field {
+    -fx-background-color: #f9fafb;
+    -fx-border-color: #d1d5db;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-font-size: 18px;
+    -fx-padding: 10;
+}
+
+/* Texto de máximo */
+.max-label {
+    -fx-text-fill: #6b7280;
+    -fx-font-size: 12px;
+}
+
+/* Mensaje de error */
+.error-label {
+    -fx-background-color: #fef2f2;
+    -fx-border-color: #fecaca;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-text-fill: #dc2626;
+    -fx-padding: 10;
+    -fx-font-size: 13px;
+}
+
+/* Botón Confirmar */
+.confirm-button {
+    -fx-background-color: #2563eb;
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.confirm-button:hover {
+    -fx-background-color: #1d4ed8;
+}
+
+/* Botón Cancelar */
+.cancel-button {
+    -fx-background-color: #e5e7eb;
+    -fx-text-fill: #374151;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.cancel-button:hover {
+    -fx-background-color: #9ca3af;
+    -fx-text-fill: white;
+}
+
+/* =========================
+VENTANA MI CUENTA
+========================= */
+
+/* Contenedor principal de la ventana */
+.account-window {
+    -fx-background-color: white;
+    -fx-border-color: #d1d5db;
+    -fx-border-width: 1;
+    -fx-background-radius: 15;
+    -fx-border-radius: 15;
+}
+
+/* Encabezado azul */
+.account-header {
+    -fx-background-color: #1d4ed8;
+    -fx-background-radius: 14 14 0 0;
+    -fx-padding: 2;
+}
+
+.account-title {
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.account-subtitle {
+    -fx-text-fill: #e0e7ff;
+    -fx-font-size: 13px;
+}
+
+/* Letras pequeñas grises (Ej: "Nombre de Usuario") */
+.data-label-title {
+    -fx-text-fill: #6b7280;
+    -fx-font-size: 13px;
+}
+
+/* Letras negras grandes (El dato real) */
+.data-label-value {
+    -fx-text-fill: #1f2937;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+/* Botón cerrar (X) transparente */
+.close-icon-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.close-icon-button:hover {
+    -fx-text-fill: #d1d5db;
+}
+
+/* =========================
+   PANTALLA DE LOGIN
+   ========================= */
+
+/* Fondo azul de la ventana principal */
+.login-root {
+    -fx-background-color: #1d4ed8; /* Mismo azul oscuro de tu app */
+}
+
+/* Tarjeta blanca central */
+.login-card {
+    -fx-background-color: white;
+    -fx-background-radius: 20;
+    -fx-padding: 40;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 15, 0, 0, 5);
+}
+
+/* Textos principales */
+.login-title {
+    -fx-text-fill: #1f2937;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+}
+
+.login-subtitle {
+    -fx-text-fill: #6b7280;
+    -fx-font-size: 14px;
+}
+
+/* Etiquetas (Usuario, Contraseña) */
+.login-label {
+    -fx-text-fill: #374151;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.login-text-field {
+    -fx-background-color: white;
+    -fx-border-color: #d1d5db;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-font-size: 14px;
+    -fx-text-fill: #1f2937;
+    -fx-alignment: center-left;
+}
+
+.login-text-field:focused {
+    -fx-border-color: #2563eb;
+    -fx-border-width: 2;
+    -fx-padding: 0 11 0 11;
+}
+
+/* Botón de Iniciar Sesión */
+.login-button {
+    -fx-background-color: #006aff;
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+    -fx-padding: 12;
+}
+
+.login-button:hover {
+    -fx-background-color: #005ce6;
+}
+
+/* =========================================
+   ESTILOS VENTANA ADMINISTRADOR
+   ========================================= */
+
+.admin-root {
+    -fx-background-color: #f8f9fa;
+}
+
+.admin-title {
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333333;
+}
+
+.btn-nuevo-cliente {
+    -fx-background-color: #1a73e8;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-background-radius: 5px;
+    -fx-cursor: hand;
+}
+
+.btn-nuevo-cliente:hover {
+    -fx-background-color: #1557b0;
+}
+
+.search-field {
+    -fx-font-size: 14px;
+    -fx-padding: 12px;
+    -fx-background-radius: 5px;
+    -fx-border-color: #e0e0e0;
+    -fx-border-radius: 5px;
+    -fx-background-color: white;
+}
+
+.search-field:focused {
+    -fx-border-color: #1a73e8;
+}
+
+/* Hace que el ScrollPane sea invisible y solo muestre el contenido */
+.scroll-pane-transparent {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+}
+
+.scroll-pane-transparent .viewport {
+    -fx-background-color: transparent;
+}
+
+/* =========================================
+   ESTILOS TARJETA DE CLIENTE
+   ========================================= */
+
+.card-root {
+    -fx-background-color: white;
+    -fx-background-radius: 8px;
+    -fx-border-color: #e0e0e0;
+    -fx-border-radius: 8px;
+    /* Efecto de sombra suave */
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 3);
+}
+
+.card-name {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f2937;
+    -fx-alignment: center;
+    -fx-text-alignment: center;
+}
+
+.card-badge {
+    -fx-background-color: #e8f0fe;
+    -fx-text-fill: #1a73e8;
+    -fx-padding: 3px 10px 3px 10px;
+    -fx-background-radius: 15px;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.card-info {
+    -fx-font-size: 13px;
+    -fx-text-fill: #555555;
+}
+
+/* Botones de iconos */
+.btn-icon-edit {
+    -fx-background-color: transparent;
+    -fx-text-fill: #1a73e8;
+    -fx-font-size: 16px;
+    -fx-cursor: hand;
+}
+
+.btn-icon-delete {
+    -fx-background-color: transparent;
+    -fx-text-fill: #dc2626;
+    -fx-font-size: 16px;
+    -fx-cursor: hand;
+}
+
+.btn-icon-edit:hover {
+    -fx-background-color: #e8f0fe;
+    -fx-background-radius: 5px;
+}
+.btn-icon-delete:hover {
+    -fx-background-color: #fee2e2;
+    -fx-background-radius: 5px;
+}
+/* ==============================================
+   --- ESTILOS PARA MODAL DE NUEVO CLIENTE ---   
+=================================================*/
+.input-modal {
+    -fx-background-color: transparent;
+    -fx-border-color: #e0e0e0;
+    -fx-border-radius: 4px;
+    -fx-padding: 0 10 0 10;
+    -fx-font-size: 13px;
+}
+
+.input-modal:focused {
+    -fx-border-color: #1a73e8;
+}
+
+.btn-seleccionar-foto {
+    -fx-background-color: transparent;
+    -fx-border-color: #d2e3fc;
+    -fx-border-radius: 4px;
+    -fx-text-fill: #1a73e8;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+    -fx-cursor: hand;
+}
+
+.btn-cancelar-plano {
+    -fx-background-color: transparent;
+    -fx-text-fill: #1a73e8;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-cursor: hand;
+}
+
+.btn-guardar-solido {
+    -fx-background-color: #1a73e8;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-background-radius: 4px;
+    -fx-padding: 8px 20px 8px 20px;
+    -fx-cursor: hand;
+}
+
+.btn-guardar-solido:hover {
+    -fx-background-color: #1557b0;
+}
+
+/* ==============================================
+   --- ESTILOS PARA MODAL EDITAR CLIENTE ---   
+=================================================*/
+.modal-root {
+    -fx-background-color: white;
+}
+
+.modal-titulo {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #3c4043;
+}
+
+/* Cajas de texto (Corregidas para evitar empalmes) */
+.input-modal {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #dadce0;
+    -fx-border-radius: 4px;
+    /* El primer número (12) es el espacio superior. Empuja el texto escrito hacia abajo */
+    -fx-padding: 12 10 2 10;
+    -fx-font-size: 14px;
+    -fx-text-fill: #202124;
+}
+
+.input-modal:focused {
+    -fx-border-color: #1a73e8;
+    -fx-border-width: 2px;
+}
+
+/* Etiqueta flotante (sobre el borde) */
+.label-flotante {
+    -fx-background-color: white; /* Tapa la línea gris del borde */
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #70757a;
+    -fx-padding: 0 2 0 2;
+}
+
+/* NUEVO: Botón Seleccionar Foto (Con su recuadro azul claro) */
+.btn-foto-borde {
+    -fx-background-color: transparent;
+    -fx-border-color: #1a73e8; /* Azul corporativo */
+    -fx-border-width: 1px;     /* Borde más grueso */
+    -fx-border-radius: 4px;
+    -fx-text-fill: #1a73e8;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-cursor: hand;
+    -fx-padding: 7 15 7 15;    /* Ajuste milimétrico de padding por el grosor del borde */
+}
+
+.btn-foto-borde:hover {
+    -fx-background-color: #f4f8fe; /* Fondo sutil azulado al pasar el cursor */
+    -fx-border-color: #1557b0;     /* Borde azul más oscuro al pasar el cursor */
+}
+
+.btn-foto-borde:pressed {
+    -fx-background-color: #e8f0fe; /* Fondo un poco más oscuro al hacer clic */
+}
+
+/* Botones de texto simple (Quitar y Cancelar) */
+.btn-texto-azul, .btn-cancelar-plano {
+    -fx-background-color: transparent;
+    -fx-text-fill: #1a73e8;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-cursor: hand;
+    -fx-padding: 8 12 8 12;
+}
+
+.btn-texto-azul:hover, .btn-cancelar-plano:hover {
+    -fx-background-color: #f1f3f4;
+    -fx-background-radius: 4px;
+}
+
+/* Botón Actualizar (Sólido) */
+.btn-guardar-solido {
+    -fx-background-color: #1a73e8;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-background-radius: 4px;
+    -fx-padding: 10 20 10 20;
+    -fx-cursor: hand;
+}
+
+.btn-guardar-solido:hover {
+    -fx-background-color: #1557b0;
+}
