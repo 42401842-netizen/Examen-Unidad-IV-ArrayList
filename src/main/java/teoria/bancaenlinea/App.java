@@ -18,7 +18,7 @@ public class App extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
-        
+        //Para nosotros llevar el control del tamaño
         stage.setResizable(false);
         
         App.stage = stage;

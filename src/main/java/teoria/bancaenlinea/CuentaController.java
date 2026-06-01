@@ -10,10 +10,20 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 
 /**
- *
- * @author xavis
+ * Controlador encargado de gestionar la vista del perfil de un usuario
+ * (Cliente) autenticado en el sistema de banca en línea.
+ * * Funciones principales:
+ * - Recuperar la sesión de la cuenta activa desde el Banco.
+ * - Desplegar la información personal del usuario en etiquetas de texto.
+ * - Cargar y mostrar la foto de perfil correspondiente desde los recursos.
+ * - Gestionar el cierre seguro de la ventana actual.
+ * * @author Leonardo, Emilio y Xavi
  */
 public class CuentaController {
+
+    // =========================
+    // COMPONENTES FXML
+    // =========================
 
     @FXML
     private Label lblNombre;
@@ -30,23 +40,48 @@ public class CuentaController {
     @FXML
     private ImageView imgFoto;
 
+    // =========================
+    // MÉTODO INITIALIZE
+    // =========================
+
+    /**
+     * Inicializa los componentes de la vista tras cargar el archivo FXML.
+     * * Recupera el objeto de la cuenta que mantiene la sesión activa en el
+     * sistema y, si existe, inyecta todos sus atributos dentro de las
+     * etiquetas e imágenes correspondientes en la interfaz gráfica.
+     */
     @FXML
     public void initialize() {
+        
+        // Obtener la sesión activa de la banca en línea
         Cuenta cuenta = Banco.getCuentaActual();
 
+        // Validar que exista un usuario autenticado antes de asignar datos
         if (cuenta != null) {
             lblNombre.setText(cuenta.getNombre());
             lblNumeroCuenta.setText(cuenta.getNumeroCuenta());
             lblTelefono.setText(cuenta.getTelefono());
             lblCorreo.setText(cuenta.getEmail());
+            
+            // Cargar la imagen de perfil desde el stream de recursos del proyecto
             Image image = new Image(getClass().getResourceAsStream(cuenta.getFoto()));
             imgFoto.setImage(image);
         }
-
     }
 
+    // =========================
+    // ACCIÓN CERRAR VENTANA
+    // =========================
+
+    /**
+     * Evento que se ejecuta al presionar el botón de cerrar sesión o salir.
+     * * Identifica el nodo de origen que disparó la acción para rastrear la escena
+     * y el escenario (Stage) actual, logrando cerrar la ventana de manera segura.
+     * * @param event Evento de acción capturado desde la interfaz gráfica.
+     */
     @FXML
     public void onCerrarClick(javafx.event.ActionEvent event) {
+        
         // 1. Obtenemos el elemento visual que disparó el evento (el botón 'X' o el botón 'Cerrar')
         javafx.scene.Node source = (javafx.scene.Node) event.getSource();
 
